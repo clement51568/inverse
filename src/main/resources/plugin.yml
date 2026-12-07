@@ -1,0 +1,19 @@
+name: InversePlugin
+version: 1.0
+main: com.ytvideo.inverse.InversePlugin
+api-version: 1.20
+description: Inverse la position de deux joueurs toutes les 5 minutes.
+
+commands:
+  inverse:
+    description: Lance la partie entre deux joueurs.
+    usage: /inverse <joueur1> <joueur2>
+  inversestop:
+    description: Arrête la partie en cours.
+    usage: /inversestop
+  ytvideo1:
+    description: Affiche l'aide et les commandes disponibles.
+    usage: /ytvideo1
+  adminpause:
+    description: Met le chrono à 4m59 pour tester l'inversion immédiatement.
+    usage: /adminpause
