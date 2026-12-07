@@ -1,1 +1,28 @@
+name: Build Plugin
 
+on:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Récupérer le code
+      uses: actions/checkout@v4
+
+    - name: Installer Java 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+
+    - name: Compiler le plugin (.jar)
+      run: mvn clean package
+
+    - name: Sauvegarder le fichier .jar
+      uses: actions/upload-artifact@v4
+      with:
+        name: InversePlugin-JAR
+        path: target/InversePlugin-1.0.jar
